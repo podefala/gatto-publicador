@@ -2,7 +2,7 @@
 // Não precisa de Página do Facebook. Publica Reels via container + media_publish.
 import fs from 'fs';
 import path from 'path';
-import { request, form, qs, sleep } from './http.js';
+import { request, form, qs, sleep, durationOf, sameText, summarize } from './http.js';
 
 const SCOPES = ['instagram_business_basic', 'instagram_business_content_publish'];
 // acc.api = 'fb' → token do login unificado (graph.facebook.com); senão graph.instagram.com
@@ -191,7 +191,7 @@ async function ensureToken(c, acc) {
 
 export async function publish(c, acc, post, log) {
   await ensureToken(c, acc);
-  const caption = buildCaption(post);
+  const caption = igCaption(post);
   const warnings = [];
   let publicBase = c.publicBaseUrl.startsWith('https://') ? c.publicBaseUrl : '';
   if (publicBase) {
@@ -266,6 +266,30 @@ export async function publish(c, acc, post, log) {
   return { remoteId: pub.id, url, warnings };
 }
 
+// Instagram não tem título: usa a legenda própria (gancho + corpo + CTA + hashtags) quando existe
+export function igCaption(post) {
+  const t = String(post.igCaption || '').trim();
+  if (!t) return buildCaption(post);
+  const miss = (post.hashtags || []).filter((h) => !t.toLowerCase().includes(h.toLowerCase()));
+  if (!miss.length) return t.slice(0, 2200);
+  const lastLine = t.split('\n').pop();
+  return (t + (/#\w/.test(lastLine) ? ' ' : '\n\n') + miss.join(' ')).slice(0, 2200);
+}
+
 export function buildCaption(post) {
   return [post.headline, post.description, post.hashtags.join(' ')].filter(Boolean).join('\n\n').slice(0, 2200);
+}
+
+// Confere no próprio Instagram o que subiu: vídeo completo, capa e texto com hashtags
+export async function verify(c, acc, post, result) {
+  const { body: m } = await request(`${G(c, acc)}/${result.remoteId}?` + qs({ fields: 'caption,media_type,media_product_type,thumbnail_url,permalink,media_url', access_token: acc.accessToken }));
+  const checks = [
+    { what: 'Vídeo publicado como Reel', ok: m.media_type === 'VIDEO' },
+    { what: 'Texto e hashtags iguais ao enviado', ok: sameText(m.caption, igCaption(post)) },
+    { what: 'Capa', ok: !!m.thumbnail_url, note: post.coverPath ? 'capa personalizada enviada' : '1º frame' },
+  ];
+  const local = post.durationSec || (post.videoPath ? await durationOf(post.videoPath) : 0);
+  const remote = m.media_url ? await durationOf(m.media_url) : 0;
+  if (local && remote) checks.push({ what: 'Vídeo completo (duração)', ok: Math.abs(local - remote) <= 1.2, note: `${remote.toFixed(1)}s de ${local.toFixed(1)}s` });
+  return summarize(checks);
 }
