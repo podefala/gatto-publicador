@@ -24,36 +24,6 @@
           "status": "pending"
         }
       ]
-    },
-    {
-      "id": "1863f301a4f8",
-      "sessionId": "67f582ac24ac",
-      "scheduledAt": 1796223600000,
-      "headline": "Saiu de férias e voltou em outra empresa: a rotina na Nuvemshop",
-      "description": "Nesse trecho do podcast da Convertfly, Rafael, da Nuvem Marketing, conta como funciona trabalhar numa empresa que muda tão rápido que quem tira férias volta e encontra processos, produto e prioridades diferentes. A conversa mostra a mentalidade de melhoria contínua por trás da Nuvemshop e como ela virou parte da cultura do time. Agora, com IA entrando no produto, esse ritmo ficou ainda mais acelerado. Salva pra lembrar quando alguém disser que empresa grande precisa ser lenta.",
-      "igCaption": "Tirou férias e, na volta, a empresa já era outra. Isso é rotina na Nuvemshop 😅\n\nRafael, da Nuvem Marketing, contou como é viver numa cultura de melhoria contínua.\nProduto, processos e prioridades mudam em semanas, não em anos.\nE com IA entrando no jogo, o ritmo ficou ainda mais rápido.\n\nManda pra aquele colega que reclama que nada muda na empresa dele.\n\n#marketingdigital #nuvemshop #ecommerce #culturaorganizacional #inteligenciaartificial #melhoriacontinua #lojavirtual #convertfly",
-      "hashtags": [
-        "#marketingdigital",
-        "#nuvemshop",
-        "#ecommerce",
-        "#culturaorganizacional",
-        "#inteligenciaartificial",
-        "#convertfly"
-      ],
-      "coverTimestampMs": 70800,
-      "durationSec": 94.4,
-      "video": "1863f301a4f8-video.mp4",
-      "cover": "1863f301a4f8-cover.jpg",
-      "targets": [
-        {
-          "platform": "instagram",
-          "status": "pending"
-        },
-        {
-          "platform": "tiktok",
-          "status": "pending"
-        }
-      ]
     }
   ]
 }
