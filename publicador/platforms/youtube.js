@@ -5,6 +5,8 @@ import { request, form, qs, sleep, durationOf, sameText, summarize } from './htt
 const SCOPES = [
   'https://www.googleapis.com/auth/youtube.upload',
   'https://www.googleapis.com/auth/youtube.readonly',
+  // apagar vídeo agendado que deixou de valer (evita 2 vídeos no mesmo horário) e trocar capa
+  'https://www.googleapis.com/auth/youtube.force-ssl',
 ];
 
 export const label = 'YouTube';
@@ -178,4 +180,14 @@ export async function setThumbnail(c, acc, videoId, file) {
     headers: { Authorization: `Bearer ${acc.accessToken}`, 'Content-Type': 'image/jpeg' },
     body: fs.readFileSync(file),
   });
+}
+
+// Apaga um vídeo do canal (ex.: agendamento que deixou de valer). Precisa da permissão youtube.force-ssl.
+export async function deleteVideo(c, acc, videoId) {
+  await ensureToken(c, acc);
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${videoId}`, { method: 'DELETE', headers: { Authorization: `Bearer ${acc.accessToken}` } });
+  if (r.status === 204 || r.status === 404) return true;
+  const t = await r.text();
+  if (r.status === 403 && /insufficient|scope|permission/i.test(t)) throw Object.assign(new Error('Falta a permissão de apagar no YouTube — reconecte o YouTube nesta sessão.'), { needsScope: true });
+  throw new Error(`YouTube não apagou (${r.status}): ${t.slice(0, 200)}`);
 }
