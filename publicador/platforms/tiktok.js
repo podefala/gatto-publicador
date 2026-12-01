@@ -90,9 +90,37 @@ function chunkPlan(size) {
   return { chunkSize, count: Math.floor(size / chunkSize) }; // último chunk absorve o resto
 }
 
+// TikTok não aceita capa em imagem pela API: a capa do canal entra como o 1º quadro (1/30 s, invisível) e vira a capa
+import { execFile } from 'child_process';
+import os from 'os';
+import path from 'path';
+const FFMPEGS = [process.env.LOCALAPPDATA ? `${process.env.LOCALAPPDATA}\Microsoft\WinGet\Links\ffmpeg.exe` : '', 'ffmpeg'].filter(Boolean);
+function ff(args) {
+  return new Promise((ok, fail) => {
+    const tryAt = (i) => {
+      if (i >= FFMPEGS.length) return fail(new Error('ffmpeg não encontrado'));
+      execFile(FFMPEGS[i], args, { timeout: 15 * 60e3, maxBuffer: 1 << 24 }, (err) => (err ? (err.code === 'ENOENT' ? tryAt(i + 1) : fail(err)) : ok()));
+    };
+    tryAt(0);
+  });
+}
+async function videoWithCover(post, log) {
+  if (!post.coverPath || !fs.existsSync(post.coverPath)) return null;
+  const out = path.join(os.tmpdir(), `gatto-tt-${post.id}.mp4`);
+  if (fs.existsSync(out)) return out;
+  log?.('Colocando a capa do canal no TikTok…');
+  await ff(['-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-t', '0.0334', '-i', post.coverPath,
+    '-f', 'lavfi', '-t', '0.0334', '-i', 'anullsrc=r=44100:cl=stereo', '-i', post.videoPath,
+    '-filter_complex', '[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p[c];[2:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[v];[2:a]aresample=44100,aformat=channel_layouts=stereo[a];[c][1:a][v][a]concat=n=2:v=1:a=1[ov][oa]',
+    '-map', '[ov]', '-map', '[oa]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
+  return out;
+}
+
 export async function publish(c, acc, post, log) {
   await ensureToken(c, acc);
-  const video = fs.readFileSync(post.videoPath);
+  let withCover = null;
+  try { withCover = await videoWithCover(post, log); } catch (e) { log?.('Capa no TikTok não aplicada: ' + e.message); }
+  const video = fs.readFileSync(withCover || post.videoPath);
   const { chunkSize, count } = chunkPlan(video.length);
   let inbox = acc.settings?.mode === 'inbox';
   const extraWarnings = [];
@@ -117,7 +145,7 @@ export async function publish(c, acc, post, log) {
           disable_duet: false,
           disable_comment: false,
           disable_stitch: false,
-          video_cover_timestamp_ms: post.coverTimestampMs || 1000,
+          video_cover_timestamp_ms: withCover ? 0 : post.coverTimestampMs || 1000,
         },
         source_info,
       };
