@@ -193,6 +193,12 @@ export async function publish(c, acc, post, log) {
   await ensureToken(c, acc);
   const caption = igCaption(post);
   const warnings = [];
+  // trava anti-duplicado: se esse mesmo post já está no perfil (mesmo texto, últimos 3 dias), não publica de novo
+  try {
+    const { body } = await request(`${G(c, acc)}/${acc.id}/media?` + qs({ fields: 'id,caption,permalink,timestamp', limit: 15, access_token: acc.accessToken }));
+    const dup = (body.data || []).find((m) => sameText(m.caption, caption) && Date.now() - Date.parse(m.timestamp) < 3 * 864e5);
+    if (dup) { log('Já estava publicado no Instagram — não publiquei de novo.'); return { remoteId: dup.id, url: dup.permalink, warnings: ['Esse post já estava no Instagram: não publiquei de novo (evita duplicado).'], duplicate: true }; }
+  } catch (e) { log('Não consegui checar duplicado no Instagram: ' + e.message); }
   let publicBase = c.publicBaseUrl.startsWith('https://') ? c.publicBaseUrl : '';
   if (publicBase) {
     // Túnel temporário pode ter mudado/caído: se não responder, envia o vídeo direto.
