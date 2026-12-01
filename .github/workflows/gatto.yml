@@ -1,0 +1,36 @@
+# Gatto — robô publicador. Os horários abaixo são escritos pelo próprio Gatto (UTC; Brasília = UTC-3).
+name: gatto
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: gatto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Publicar posts do horário
+        run: node publicador/publicar.mjs
+        env:
+          GATTO_KEY: ${{ secrets.GATTO_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Guardar resultados
+        if: always()
+        run: |
+          git config user.name "gatto-bot"
+          git config user.email "gatto-bot@users.noreply.github.com"
+          git add -f resultados contas-nuvem.enc 2>/dev/null || true
+          git commit -m "publicador: $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
