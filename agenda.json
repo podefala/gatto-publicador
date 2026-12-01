@@ -1,3 +1,29 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "id": "17bf8fa3b16b",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796130738002,
+      "headline": "teste",
+      "description": "teste",
+      "hashtags": [],
+      "coverTimestampMs": 1000,
+      "video": "17bf8fa3b16b-video.mp4",
+      "cover": "",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        },
+        {
+          "platform": "youtube",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
 }
