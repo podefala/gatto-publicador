@@ -154,3 +154,13 @@ export async function verify(c, acc, post, result) {
     { what: 'Visibilidade', ok: true, note: v.status?.publishAt ? `agendado ${new Date(v.status.publishAt).toLocaleString('pt-BR')}` : v.status?.privacyStatus },
   ]);
 }
+
+// Troca a thumbnail de um vídeo já enviado (ex.: capa corrigida depois do agendamento)
+export async function setThumbnail(c, acc, videoId, file) {
+  await ensureToken(c, acc);
+  await request(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${acc.accessToken}`, 'Content-Type': 'image/jpeg' },
+    body: fs.readFileSync(file),
+  });
+}
