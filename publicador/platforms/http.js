@@ -29,3 +29,23 @@ export const form = (data) => ({
 
 export const qs = (o) => new URLSearchParams(o).toString();
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Duração de um vídeo (arquivo ou URL) com o ffprobe, se existir nesta máquina. 0 = não deu para medir.
+import { execFile } from 'child_process';
+const FFPROBES = [process.env.LOCALAPPDATA ? `${process.env.LOCALAPPDATA}\Microsoft\WinGet\Links\ffprobe.exe` : '', 'ffprobe'].filter(Boolean);
+export function durationOf(src) {
+  return new Promise((ok) => {
+    const tryAt = (i) => {
+      if (i >= FFPROBES.length) return ok(0);
+      execFile(FFPROBES[i], ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { timeout: 60000 }, (err, out) => {
+        if (err) return tryAt(i + 1);
+        ok(Number(String(out).trim()) || 0);
+      });
+    };
+    tryAt(0);
+  });
+}
+export const sameText = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b || '').replace(/\s+/g, ' ').trim();
+export function summarize(checks) {
+  return { ok: checks.every((c) => c.ok !== false), at: Date.now(), checks };
+}
