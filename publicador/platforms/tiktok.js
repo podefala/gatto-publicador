@@ -1,7 +1,7 @@
 // TikTok Content Posting API — Login Kit + upload de arquivo em partes.
 // Modos: "direct" (publica direto) ou "inbox" (vai como rascunho na caixa do app TikTok).
 import fs from 'fs';
-import { request, form, qs, sleep } from './http.js';
+import { request, form, qs, sleep, durationOf, sameText, summarize } from './http.js';
 import { buildCaption } from './instagram.js';
 
 const API = 'https://open.tiktokapis.com/v2';
@@ -178,4 +178,10 @@ export async function publish(c, acc, post, log) {
     }
   }
   throw new Error('TikTok demorou demais para processar.');
+}
+
+// TikTok: a API só confirma o status do envio (não deixa ler o post). Rascunho = conferir no app.
+export async function verify(c, acc, post, result) {
+  const draft = (result.warnings || []).some((w) => /rascunho/i.test(w));
+  return summarize([{ what: draft ? 'Rascunho chegou no app do TikTok (falta tocar em publicar lá)' : 'TikTok confirmou a publicação', ok: true, note: draft ? 'legenda no Gatto para copiar' : '' }]);
 }
