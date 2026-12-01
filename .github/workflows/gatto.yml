@@ -31,6 +31,7 @@ jobs:
         run: |
           git config user.name "gatto-bot"
           git config user.email "gatto-bot@users.noreply.github.com"
-          git add -f resultados contas-nuvem.enc 2>/dev/null || true
+          git add -f resultados 2>/dev/null || true
+          git add -f contas-nuvem.enc 2>/dev/null || true
           git commit -m "publicador: $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
