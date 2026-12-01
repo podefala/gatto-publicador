@@ -1,6 +1,6 @@
 // YouTube Data API v3 — OAuth do Google + upload resumable + thumbnail.
 import fs from 'fs';
-import { request, form, qs } from './http.js';
+import { request, form, qs, sleep, durationOf, sameText, summarize } from './http.js';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/youtube.upload',
@@ -50,7 +50,7 @@ export async function handleCallback(c, code, redirectUri) {
   };
 }
 
-async function ensureToken(c, acc) {
+export async function ensureToken(c, acc) {
   if (acc.expiresAt > Date.now()) return acc;
   if (!acc.refreshToken) throw new Error('Token do YouTube expirou — reconecte a conta.');
   const { body } = await request('https://oauth2.googleapis.com/token', form({
@@ -127,4 +127,30 @@ export async function publish(c, acc, post, log) {
     warnings.push('O YouTube não aceitou o agendamento (app ainda não auditado pelo Google): o vídeo ficou privado. Peça a auditoria da API para publicar público.');
   }
   return { remoteId: uploaded.id, url: `https://youtube.com/shorts/${uploaded.id}`, warnings };
+}
+
+// Confere no próprio YouTube: título, descrição, vídeo completo processado e capa
+export async function verify(c, acc, post, result) {
+  await ensureToken(c, acc);
+  let v;
+  for (let i = 0; i < 12; i++) {
+    const { body } = await request(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,status,processingDetails&id=${result.remoteId}`, { headers: { Authorization: `Bearer ${acc.accessToken}` } });
+    v = body.items?.[0];
+    if (!v || v.processingDetails?.processingStatus !== 'processing') break;
+    await sleep(15000);
+  }
+  if (!v) return summarize([{ what: 'Vídeo encontrado no canal', ok: false }]);
+  const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(v.contentDetails?.duration || '') || [];
+  const dur = (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+  const local = post.durationSec || (post.videoPath ? await durationOf(post.videoPath) : 0);
+  const desc = [post.description, [...post.hashtags, '#Shorts'].join(' ')].filter(Boolean).join('\n\n');
+  const failed = ['failed', 'rejected', 'deleted'].includes(v.status?.uploadStatus);
+  return summarize([
+    { what: 'Vídeo processado', ok: !failed, note: v.status?.uploadStatus },
+    { what: 'Título', ok: sameText(v.snippet?.title, post.headline.slice(0, 100)) },
+    { what: 'Descrição com hashtags', ok: sameText(v.snippet?.description, desc) },
+    ...(local && dur ? [{ what: 'Vídeo completo (duração)', ok: Math.abs(local - dur) <= 1.6, note: `${dur}s de ${Math.round(local)}s` }] : []),
+    { what: 'Capa', ok: !!v.snippet?.thumbnails, note: (result.warnings || []).some((w) => /Thumbnail/.test(w)) ? 'capa personalizada recusada (canal não verificado)' : 'ok' },
+    { what: 'Visibilidade', ok: true, note: v.status?.publishAt ? `agendado ${new Date(v.status.publishAt).toLocaleString('pt-BR')}` : v.status?.privacyStatus },
+  ]);
 }
