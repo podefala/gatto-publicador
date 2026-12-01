@@ -141,6 +141,11 @@ async function main() {
         const r = await PLATFORMS[t.platform].publish(c, acc, post, (m) => log(`  [${t.platform}] ${m}`));
         result.targets[t.platform] = { status: 'done', url: r.url, remoteId: r.remoteId, warnings: r.warnings || [] };
         log(`  ✅ ${t.platform}: ${r.url}`);
+        if (PLATFORMS[t.platform].verify) {
+          try { result.targets[t.platform].check = await PLATFORMS[t.platform].verify(c, acc, post, r); }
+          catch (e) { result.targets[t.platform].check = { ok: false, at: Date.now(), checks: [{ what: 'Conferência na rede', ok: false, note: e.message }] }; }
+          log(`  🔎 ${t.platform}: ${result.targets[t.platform].check.ok ? 'conferido' : 'algo não bateu'} ${JSON.stringify(result.targets[t.platform].check.checks.map((x) => [x.what, x.ok]))}`);
+        }
       } catch (e) {
         result.targets[t.platform] = { status: 'error', error: e.message };
         log(`  ⚠️ ${t.platform}: ${e.message}`);
