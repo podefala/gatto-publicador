@@ -92,7 +92,18 @@ async function main() {
   const due = agenda.posts.filter((p) => !done.has(p.id) && p.scheduledAt <= now + 12 * 60e3 && p.scheduledAt > now - 7 * 864e5)
     .sort((a, b) => a.scheduledAt - b.scheduledAt);
   log(`${agenda.posts.length} na agenda · ${due.length} para publicar agora`);
-  if (!due.length) return;
+  if (!due.length) {
+    // rodada manual (botão "Testar a nuvem"): confere chave, contas e túnel sem publicar nada
+    if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+      const st = loadState();
+      for (const [sid, accs] of Object.entries(st.accounts || {})) log(`sessão ${sid}: ${Object.keys(accs).join(', ') || 'nenhuma conta'}`);
+      const t = await startTunnel(path.join(ROOT, 'midia-tmp'));
+      log(t.url ? 'túnel https OK' : 'túnel https FALHOU');
+      t.stop();
+      fs.writeFileSync(path.join('resultados', '_teste.json'), JSON.stringify({ at: Date.now(), chave: true, tunel: !!t.url, contas: Object.fromEntries(Object.entries(st.accounts || {}).map(([s, a]) => [s, Object.keys(a)])) }, null, 2));
+    }
+    return;
+  }
 
   const state = loadState();
   const c = { graphVersion: 'v23.0', ...state.config, publicBaseUrl: '' };
