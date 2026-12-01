@@ -1,0 +1,55 @@
+{
+  "id": "36f3316d7004",
+  "finishedAt": 1796137409706,
+  "targets": {
+    "instagram": {
+      "status": "done",
+      "url": "https://www.instagram.com/reel/DgaQJUzs9uz/",
+      "remoteId": "18445634287176891",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1796137327861,
+        "checks": [
+          {
+            "what": "Vídeo publicado como Reel",
+            "ok": true
+          },
+          {
+            "what": "Texto e hashtags iguais ao enviado",
+            "ok": true
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "momento do vídeo em 79.3s"
+          },
+          {
+            "what": "Vídeo completo (duração)",
+            "ok": true,
+            "note": "101.7s de 101.6s"
+          }
+        ]
+      }
+    },
+    "tiktok": {
+      "status": "done",
+      "url": "https://www.tiktok.com/",
+      "remoteId": "v_inbox_file~v2.7714351063452846100",
+      "warnings": [
+        "App do TikTok ainda não auditado e a conta é pública: enviado como RASCUNHO. Abra o app do TikTok (notificações) para publicar."
+      ],
+      "check": {
+        "ok": true,
+        "at": 1796137409706,
+        "checks": [
+          {
+            "what": "Rascunho chegou no app do TikTok (falta tocar em publicar lá)",
+            "ok": true,
+            "note": "legenda no Gatto para copiar"
+          }
+        ]
+      }
+    }
+  }
+}
