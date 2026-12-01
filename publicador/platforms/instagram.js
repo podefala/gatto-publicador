@@ -215,7 +215,9 @@ export async function publish(c, acc, post, log) {
       share_to_feed: String(acc.settings?.shareToFeed !== false),
       access_token: acc.accessToken,
     };
-    if (post.coverPath) params.cover_url = mediaUrl(post.coverPath);
+    // Instagram: sem capa feita — usa um momento do próprio vídeo com palavras chamativas na tela
+    if (post.igThumbMs != null) params.thumb_offset = String(Math.round(post.igThumbMs));
+    else if (post.coverPath) params.cover_url = mediaUrl(post.coverPath);
     const { body } = await request(`${G(c, acc)}/${acc.id}/media`, form(params));
     containerId = body.id;
   } else {
@@ -225,6 +227,7 @@ export async function publish(c, acc, post, log) {
       media_type: 'REELS',
       upload_type: 'resumable',
       caption,
+      ...(post.igThumbMs != null ? { thumb_offset: String(Math.round(post.igThumbMs)) } : {}),
       share_to_feed: String(acc.settings?.shareToFeed !== false),
       access_token: acc.accessToken,
     }));
@@ -239,7 +242,7 @@ export async function publish(c, acc, post, log) {
       },
       body: video,
     });
-    if (post.coverPath) warnings.push('Capa personalizada no Instagram exige uma URL pública https (veja Configurações). Usamos o 1º frame.');
+    if (post.coverPath && post.igThumbMs == null) warnings.push('Capa personalizada no Instagram exige uma URL pública https (veja Configurações). Usamos o 1º frame.');
   }
 
   log('Instagram processando o vídeo…');
@@ -286,7 +289,7 @@ export async function verify(c, acc, post, result) {
   const checks = [
     { what: 'Vídeo publicado como Reel', ok: m.media_type === 'VIDEO' },
     { what: 'Texto e hashtags iguais ao enviado', ok: sameText(m.caption, igCaption(post)) },
-    { what: 'Capa', ok: !!m.thumbnail_url, note: post.coverPath ? 'capa personalizada enviada' : '1º frame' },
+    { what: 'Capa', ok: !!m.thumbnail_url, note: post.igThumbMs != null ? `momento do vídeo em ${(post.igThumbMs / 1000).toFixed(1)}s` : post.coverPath ? 'capa personalizada enviada' : '1º frame' },
   ];
   const local = post.durationSec || (post.videoPath ? await durationOf(post.videoPath) : 0);
   const remote = m.media_url ? await durationOf(m.media_url) : 0;
