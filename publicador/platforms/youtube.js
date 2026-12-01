@@ -64,8 +64,23 @@ export async function ensureToken(c, acc) {
   return acc;
 }
 
+// trava anti-duplicado: procura nos últimos envios do canal um vídeo com o mesmo título (inclui agendados/privados)
+async function findDuplicate(acc, title) {
+  const H = { headers: { Authorization: `Bearer ${acc.accessToken}` } };
+  const { body: ch } = await request('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', H);
+  const up = ch.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+  if (!up) return null;
+  const { body: pl } = await request(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=15&playlistId=${up}`, H);
+  const hit = (pl.items || []).find((i) => sameText(i.snippet?.title, title) && Date.now() - Date.parse(i.snippet.publishedAt) < 3 * 864e5);
+  return hit ? hit.snippet.resourceId.videoId : null;
+}
+
 export async function publish(c, acc, post, log) {
   await ensureToken(c, acc);
+  try {
+    const dupId = await findDuplicate(acc, post.headline.slice(0, 100));
+    if (dupId) { log('Já estava no YouTube — não enviei de novo.'); return { remoteId: dupId, url: `https://youtube.com/shorts/${dupId}`, warnings: ['Esse vídeo já estava no canal: não enviei de novo (evita duplicado).'], duplicate: true }; }
+  } catch (e) { log('Não consegui checar duplicado no YouTube: ' + e.message); }
   const video = fs.readFileSync(post.videoPath);
   const title = post.headline.slice(0, 100);
   const tags = post.hashtags.map((h) => h.replace(/^#/, ''));
