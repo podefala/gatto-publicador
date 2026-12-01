@@ -24,6 +24,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "36f3316d7004",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796137200000,
+      "headline": "R$ 1 investido, R$ 222 de volta: o case da San Germán",
+      "description": "Neste trecho do videocast da Convertfly, Rafael, da Nuvem Marketing, conta os bastidores da campanha da San Germán, que chegou a um ROAS de 222. Ele explica o que estava por trás do número e por que trabalhar a receita como um todo importa mais do que olhar uma métrica isolada. Vale para quem tem loja virtual e quer entender de verdade o que faz uma campanha de e-commerce performar. Salva pra rever antes de planejar a próxima campanha.",
+      "igCaption": "Uma campanha da San Germán chegou a R$ 222 de volta pra cada R$ 1 investido.\n\nO Rafael, da Nuvem Marketing, contou no videocast o que estava por trás desse ROAS.\nTem um detalhe que pouca gente considera quando analisa campanha de e-commerce.\nAssiste até o fim pra entender o contexto do número.\n\nSalva pra rever antes da sua próxima campanha 📌\n\n#ecommerce #roas #trafegopago #marketingdigital #nuvemshop #lojavirtual #marketingparaecommerce",
+      "igThumbMs": 79349,
+      "hashtags": [
+        "#ecommerce",
+        "#roas",
+        "#trafegopago",
+        "#marketingdigital",
+        "#nuvemshop"
+      ],
+      "coverTimestampMs": 79349,
+      "durationSec": 101.566667,
+      "video": "36f3316d7004-video.mp4",
+      "cover": "36f3316d7004-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
