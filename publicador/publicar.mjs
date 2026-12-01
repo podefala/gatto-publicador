@@ -74,9 +74,11 @@ async function startTunnel(mediaDir) {
     fs.chmodSync(bin, 0o755);
   }
   const cf = spawn(bin, ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8099']);
+  let out = '';
+  cf.on('error', (e) => log('cloudflared erro:', e.message));
   const url = await new Promise((ok) => {
-    const t = setTimeout(() => ok(''), 45e3);
-    const on = (b) => { const m = /https:\/\/[a-z0-9-]+\.trycloudflare\.com/.exec(String(b)); if (m) { clearTimeout(t); ok(m[0]); } };
+    const t = setTimeout(() => { log('cloudflared não deu endereço. Saída:\n' + out.slice(-2500)); ok(''); }, 90e3);
+    const on = (b) => { out += String(b); const m = /https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/.exec(String(b)); if (m) { clearTimeout(t); ok(m[0]); } };
     cf.stdout.on('data', on); cf.stderr.on('data', on);
   });
   if (url) await sleep(8000); // dá tempo do endereço propagar
