@@ -1,0 +1,85 @@
+{
+  "id": "17bf8fa3b16b",
+  "finishedAt": 1796131765999,
+  "targets": {
+    "youtube": {
+      "status": "done",
+      "url": "https://youtube.com/shorts/RYuKrv0vb_A",
+      "remoteId": "RYuKrv0vb_A",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1796131754484,
+        "checks": [
+          {
+            "what": "Vídeo processado",
+            "ok": true,
+            "note": "processed"
+          },
+          {
+            "what": "Título",
+            "ok": true
+          },
+          {
+            "what": "Descrição com hashtags",
+            "ok": true
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "ok"
+          },
+          {
+            "what": "Visibilidade",
+            "ok": true,
+            "note": "public"
+          }
+        ]
+      }
+    },
+    "tiktok": {
+      "status": "done",
+      "url": "https://www.tiktok.com/",
+      "remoteId": "v_inbox_file~v2.7714326402467940359",
+      "warnings": [
+        "App do TikTok ainda não auditado e a conta é pública: enviado como RASCUNHO. Abra o app do TikTok (notificações) para publicar."
+      ],
+      "check": {
+        "ok": true,
+        "at": 1796131759237,
+        "checks": [
+          {
+            "what": "Rascunho chegou no app do TikTok (falta tocar em publicar lá)",
+            "ok": true,
+            "note": "legenda no Gatto para copiar"
+          }
+        ]
+      }
+    },
+    "instagram": {
+      "status": "done",
+      "url": "https://www.instagram.com/reel/DgaFqbntJe-/",
+      "remoteId": "17914436562571443",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1796131765999,
+        "checks": [
+          {
+            "what": "Vídeo publicado como Reel",
+            "ok": true
+          },
+          {
+            "what": "Texto e hashtags iguais ao enviado",
+            "ok": true
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "1º frame"
+          }
+        ]
+      }
+    }
+  }
+}
