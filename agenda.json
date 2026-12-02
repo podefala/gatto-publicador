@@ -54,6 +54,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "74be3f263f68",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796223600000,
+      "headline": "Seu cliente só compra com cupom? O erro pode ser seu",
+      "description": "Muita loja virtual acostumou o cliente a só comprar com cupom, e agora ele simplesmente espera o próximo desconto para fechar o pedido. Neste trecho, Rafael, da Nuvem Marketing, explica por que soltar cupom para toda a base acaba corroendo a margem. A saída é segmentar: tem cliente que responde ao Pix, outro ao cupom, outro às datas sazonais e outro ao brinde. Salva pra revisar sua estratégia de desconto depois.",
+      "igCaption": "Seu cliente aprendeu a esperar o cupom. E quem ensinou foi a sua loja.\n\nQuando todo mundo recebe desconto, ninguém compra sem ele.\nO Rafael, da Nuvem Marketing, mostra por que cupom é tempero, não prato.\nE como separar quem compra por Pix, cupom, data sazonal ou brinde.\n\nSalva pra revisar sua estratégia antes da próxima campanha.\n\n#ecommerce #lojavirtual #nuvemshop #estrategiadevendas #segmentacaodeclientes #marketingdigital #convertfly",
+      "igThumbMs": 20490,
+      "hashtags": [
+        "#ecommerce",
+        "#lojavirtual",
+        "#estrategiadevendas",
+        "#segmentacao",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 20490,
+      "durationSec": 93.666667,
+      "video": "74be3f263f68-video.mp4",
+      "cover": "74be3f263f68-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
