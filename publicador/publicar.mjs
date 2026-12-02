@@ -89,10 +89,20 @@ async function startTunnel(mediaDir) {
 async function main() {
   const agenda = readJson('agenda.json', { posts: [] });
   fs.mkdirSync('resultados', { recursive: true });
-  const done = new Set(fs.readdirSync('resultados').map((f) => f.replace(/\.json$/, '')));
+  // resultado anterior: rede que já saiu nunca é postada de novo; rede que falhou tenta de novo (até 4 vezes)
+  const prevOf = (id) => readJson(path.join('resultados', `${id}.json`), null);
   const now = Date.now();
-  const due = agenda.posts.filter((p) => !done.has(p.id) && p.scheduledAt <= now + 12 * 60e3 && p.scheduledAt > now - 7 * 864e5)
-    .sort((a, b) => a.scheduledAt - b.scheduledAt);
+  const due = [];
+  for (const p0 of agenda.posts) {
+    if (!(p0.scheduledAt <= now + 12 * 60e3 && p0.scheduledAt > now - 2 * 864e5)) continue;
+    const prev = prevOf(p0.id);
+    const targets = p0.targets.filter((t) => t.status === 'pending').filter((t) => {
+      const r = prev?.targets?.[t.platform];
+      return !r || (r.status === 'error' && (r.attempts || 1) < 4);
+    });
+    if (targets.length) due.push({ ...p0, targets, prev });
+  }
+  due.sort((a, b) => a.scheduledAt - b.scheduledAt);
   log(`${agenda.posts.length} na agenda · ${due.length} para publicar agora`);
   if (!due.length) {
     // rodada manual (botão "Testar a nuvem"): confere chave, contas e túnel sem publicar nada
@@ -131,7 +141,7 @@ async function main() {
       videoPath: path.join(MEDIA, p.id, 'video.mp4'),
       coverPath: fs.existsSync(path.join(MEDIA, p.id, 'cover.jpg')) ? path.join(MEDIA, p.id, 'cover.jpg') : '',
     };
-    const result = { id: p.id, finishedAt: 0, targets: {} };
+    const result = { id: p.id, finishedAt: 0, targets: { ...(p.prev?.targets || {}) } };
     await Promise.all(p.targets.filter((t) => t.status === 'pending').map(async (t) => {
       const acc = accs[t.platform];
       try {
@@ -147,14 +157,15 @@ async function main() {
           log(`  🔎 ${t.platform}: ${result.targets[t.platform].check.ok ? 'conferido' : 'algo não bateu'} ${JSON.stringify(result.targets[t.platform].check.checks.map((x) => [x.what, x.ok]))}`);
         }
       } catch (e) {
-        result.targets[t.platform] = { status: 'error', error: e.message };
+        result.targets[t.platform] = { status: 'error', error: e.message, attempts: (p.prev?.targets?.[t.platform]?.attempts || 0) + 1 };
         log(`  ⚠️ ${t.platform}: ${e.message}`);
       }
     }));
     result.finishedAt = Date.now();
     fs.writeFileSync(path.join('resultados', `${p.id}.json`), JSON.stringify(result, null, 2));
-    // libera espaço: apaga a mídia desse post da nuvem
-    for (const kind of ['video', 'cover']) {
+    // libera espaço: apaga a mídia desse post da nuvem — só quando não há mais nova tentativa a fazer
+    const retry = Object.values(result.targets).some((x) => x.status === 'error' && (x.attempts || 1) < 4);
+    if (!retry) for (const kind of ['video', 'cover']) {
       const a = assets.find((x) => x.name === p[kind]);
       if (a) await gh(`releases/assets/${a.id}`, { method: 'DELETE' }).catch(() => {});
     }
