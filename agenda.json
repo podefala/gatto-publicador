@@ -84,36 +84,6 @@
           "status": "pending"
         }
       ]
-    },
-    {
-      "id": "647a06c70a5a",
-      "sessionId": "67f582ac24ac",
-      "scheduledAt": 1796396400000,
-      "headline": "A mensagem de WhatsApp que faz o cliente voltar a comprar sozinho",
-      "description": "Quem vende produto de consumo recorrente sabe que o cliente vai precisar repor. A dúvida é se ele vai lembrar de comprar com você. Neste corte, o Edu da Prax mostra por dentro do painel um fluxo de recompra no WhatsApp que dispara sozinho depois de 30 dias sem compra e volta no dia 60 com cupom e condição de frete. É um jeito simples de aumentar a recompra sem depender só de anúncio. Salva pra montar o seu depois.",
-      "igCaption": "Seu cliente vai precisar repor. A pergunta é se ele vai lembrar de você.\n\nO Edu, da Prax, abriu o painel e mostrou um fluxo de recompra no WhatsApp.\nDia 30 sem comprar: uma mensagem simples perguntando como está o estoque.\nDia 60: cupom de 5% e frete grátis.\nTudo no automático, com o nome do cliente na mensagem.\n\nSalva pra montar o seu fluxo depois 💡\n\n#ecommerce #recompra #whatsappbusiness #automacaodemarketing #crm #lojavirtual #retencaodeclientes #brenovillan",
-      "igThumbMs": 10657,
-      "hashtags": [
-        "#ecommerce",
-        "#recompra",
-        "#whatsappbusiness",
-        "#automacaodemarketing",
-        "#crm"
-      ],
-      "coverTimestampMs": 18945,
-      "durationSec": 75.779667,
-      "video": "647a06c70a5a-video.mp4",
-      "cover": "647a06c70a5a-cover.jpg",
-      "targets": [
-        {
-          "platform": "instagram",
-          "status": "pending"
-        },
-        {
-          "platform": "tiktok",
-          "status": "pending"
-        }
-      ]
     }
   ]
 }
