@@ -1,6 +1,6 @@
 {
   "id": "0758a39d0d03",
-  "finishedAt": 1796396657754,
+  "finishedAt": 1796396816049,
   "targets": {
     "youtube": {
       "status": "done",
@@ -43,9 +43,34 @@
       }
     },
     "instagram": {
-      "status": "error",
-      "error": "HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "attempts": 1
+      "status": "done",
+      "url": "https://www.instagram.com/reel/Dgh_HP0BmKx/",
+      "remoteId": "17980998345173916",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1796396816049,
+        "checks": [
+          {
+            "what": "Vídeo publicado como Reel",
+            "ok": true
+          },
+          {
+            "what": "Texto e hashtags iguais ao enviado",
+            "ok": true
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "momento do vídeo em 145.3s"
+          },
+          {
+            "what": "Vídeo completo (duração)",
+            "ok": true,
+            "note": "150.1s de 150.0s"
+          }
+        ]
+      }
     },
     "tiktok": {
       "status": "done",
