@@ -84,6 +84,40 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "0758a39d0d03",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796396400000,
+      "headline": "O WhatsApp é a ferramenta de vendas que você usa errado",
+      "description": "A maioria das marcas manda a mesma mensagem para a lista inteira e depois conclui que o WhatsApp não funciona. Neste vídeo, Breno Villan mostra como separar os clientes em quadrantes e escrever uma oferta para cada grupo: reposição do mesmo produto, item complementar ou o aviso de que algo voltou ao estoque. Ele também explica onde entram urgência, escassez e autoridade na narrativa da mensagem. Salva pra revisar antes do próximo disparo.",
+      "igCaption": "Mandar a mesma mensagem para a base inteira é o jeito mais rápido de queimar seu WhatsApp.\n\nO Breno Villan explica como dividir os clientes em quadrantes.\nCada grupo recebe uma oferta diferente: reposição, complementar ou \"voltou\".\nUrgência, escassez e autoridade entram na narrativa, sem cara de spam.\n\nSalva esse vídeo para consultar antes do próximo disparo.\n\n#marketingdigital #whatsappmarketing #vendasonline #ecommerce #estrategiadevendas #marketingderelacionamento #crm",
+      "igThumbMs": 145313,
+      "hashtags": [
+        "#marketingdigital",
+        "#whatsappmarketing",
+        "#vendasonline",
+        "#ecommerce",
+        "#estrategiadevendas"
+      ],
+      "coverTimestampMs": 67500,
+      "durationSec": 150,
+      "video": "0758a39d0d03-video.mp4",
+      "cover": "0758a39d0d03-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "youtube",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
