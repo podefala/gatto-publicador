@@ -1,0 +1,70 @@
+{
+  "id": "0758a39d0d03",
+  "finishedAt": 1796396657754,
+  "targets": {
+    "youtube": {
+      "status": "done",
+      "url": "https://youtube.com/shorts/rvSAGTQDfsg",
+      "remoteId": "rvSAGTQDfsg",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1796396444502,
+        "checks": [
+          {
+            "what": "Vídeo processado",
+            "ok": true,
+            "note": "processed"
+          },
+          {
+            "what": "Título",
+            "ok": true
+          },
+          {
+            "what": "Descrição com hashtags",
+            "ok": true
+          },
+          {
+            "what": "Vídeo completo (duração)",
+            "ok": true,
+            "note": "151s de 150s"
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "ok"
+          },
+          {
+            "what": "Visibilidade",
+            "ok": true,
+            "note": "public"
+          }
+        ]
+      }
+    },
+    "instagram": {
+      "status": "error",
+      "error": "HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "attempts": 1
+    },
+    "tiktok": {
+      "status": "done",
+      "url": "https://www.tiktok.com/",
+      "remoteId": "v_inbox_file~v2.7715464325028349973",
+      "warnings": [
+        "App do TikTok ainda não auditado e a conta é pública: enviado como RASCUNHO. Abra o app do TikTok (notificações) para publicar."
+      ],
+      "check": {
+        "ok": true,
+        "at": 1796396657754,
+        "checks": [
+          {
+            "what": "Rascunho chegou no app do TikTok (falta tocar em publicar lá)",
+            "ok": true,
+            "note": "legenda no Gatto para copiar"
+          }
+        ]
+      }
+    }
+  }
+}
