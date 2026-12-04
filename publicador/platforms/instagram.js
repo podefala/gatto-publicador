@@ -262,6 +262,13 @@ export async function publish(c, acc, post, log) {
     if (i === 119) throw new Error('Instagram demorou demais para processar o vídeo.');
   }
 
+  // 2ª trava anti-duplicado, logo antes de publicar: uma tentativa anterior (nuvem) pode ter dado "erro" e mesmo assim ter saído
+  try {
+    const { body } = await request(`${G(c, acc)}/${acc.id}/media?` + qs({ fields: 'id,caption,permalink,timestamp', limit: 15, access_token: acc.accessToken }));
+    const dup = (body.data || []).find((m) => sameText(m.caption, caption) && Date.now() - Date.parse(m.timestamp) < 3 * 864e5);
+    if (dup) { log('Já estava publicado no Instagram — não publiquei de novo.'); return { remoteId: dup.id, url: dup.permalink, warnings: ['Esse post já estava no Instagram: não publiquei de novo (evita duplicado).'], duplicate: true }; }
+  } catch (e) { throw new Error('Não consegui conferir se já estava no Instagram — não publiquei para não duplicar: ' + e.message); }
+
   log('Publicando Reel…');
   const { body: pub } = await request(`${G(c, acc)}/${acc.id}/media_publish`, form({
     creation_id: containerId,
