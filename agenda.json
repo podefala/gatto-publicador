@@ -118,6 +118,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "26ba5d44bb4f",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796569200000,
+      "headline": "Você está pagando o Facebook pra vender pra quem já é seu cliente",
+      "description": "Muita marca gasta um dinheirão em tráfego pago para captar clientes e depois volta a pagar o Facebook para impactar essas mesmas pessoas. Nesta conversa, Edu, da Prax Analytics, explica por que essa conta não fecha: o CPM e o clique estão caros e o algoritmo não acerta com precisão quem já comprou de você. A saída está em usar os dados da sua própria base para fazer venda cruzada e recompra com inteligência. Salva pra rever antes de planejar a próxima campanha.",
+      "igCaption": "Você paga o Facebook pra achar o cliente e depois paga de novo pra vender pra ele?\n\nO CPM e o clique estão cada vez mais caros.\nE o algoritmo não é um sniper: ele não acerta só quem já comprou de você.\nO Edu, da Prax Analytics, mostra onde está o dinheiro que fica parado na sua base.\n\nSalva pra rever antes de montar a próxima campanha.\n\n#marketingdigital #ecommerce #trafegopago #crm #recompra #vendasonline #gestaodetrafego",
+      "igThumbMs": 6469,
+      "hashtags": [
+        "#marketingdigital",
+        "#ecommerce",
+        "#trafegopago",
+        "#crm",
+        "#recompra"
+      ],
+      "coverTimestampMs": 2070,
+      "durationSec": 41.4,
+      "video": "26ba5d44bb4f-video.mp4",
+      "cover": "",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
