@@ -148,6 +148,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "6728bb171591",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796760000000,
+      "headline": "Só a foto do produto não vende. Veja o que falta",
+      "description": "A página de produto é onde a venda acontece, e só uma foto não basta. Nilo Faber, do e-commerce da Haskell, explica o que a página precisa mostrar para converter quem ainda não conhece a marca: como usar o produto, o resultado e os valores por trás dele.",
+      "igCaption": "Só com a foto do produto, quem compra é quem já conhece você.\n\nNilo Faber, do e-commerce da Haskell, explica o que a página de produto precisa ter:\n✅ mostrar como se usa\n✅ mostrar o resultado\n✅ conectar com os valores de quem compra\n\nSalva para revisar a página da sua loja 📌\n\n#ecommerce #paginadeproduto #lojavirtual #conversao #cro #vendasonline #convertfly",
+      "igThumbMs": 60456,
+      "hashtags": [
+        "#ecommerce",
+        "#marketingdeconteudo",
+        "#lojavirtual",
+        "#socialmedia",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 20242,
+      "durationSec": 80.966667,
+      "video": "6728bb171591-video.mp4",
+      "cover": "6728bb171591-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
