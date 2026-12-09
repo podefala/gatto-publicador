@@ -18,6 +18,11 @@ on:
     - cron: "58 19 * * *"
     - cron: "8 20 * * *"
   workflow_dispatch:
+    inputs:
+      esperar:
+        description: "Esperar na nuvem pelo próximo post (até 5h45) — o cron do GitHub atrasa horas"
+        required: false
+        default: ""
 
 concurrency:
   group: gatto
@@ -29,7 +34,7 @@ permissions:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 360  # rodada que espera o horário (até 5h45) + publicação
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }  # sempre a versão mais nova (resultados de rodadas anteriores = nunca posta duas vezes)
@@ -42,6 +47,7 @@ jobs:
         env:
           GATTO_KEY: ${{ secrets.GATTO_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GATTO_ESPERAR: ${{ inputs.esperar }}
       - name: Guardar resultados
         if: always()
         run: |
