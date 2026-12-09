@@ -178,6 +178,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "3055b5e54676",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796846400000,
+      "headline": "Ninguém compra a mesma camisa todo mês, e isso muda sua recompra",
+      "description": "Quem vende suplemento tem uma vantagem natural: o pote acaba e o cliente volta para comprar o mesmo produto. No e-commerce de moda essa lógica não se aplica, porque ninguém compra a mesma camisa toda vez. Neste vídeo, Breno Villan mostra por que a recompra em moda precisa de outra estratégia, baseada em comunicação personalizada e no momento de cada cliente. Assista até o fim para entender o que muda no seu CRM. Salva pra revisar quando for planejar sua próxima campanha.",
+      "igCaption": "Suplemento acaba e o cliente volta. Camisa não acaba. E a sua estratégia de recompra?\n\nNo e-commerce de moda, ninguém compra a mesma peça toda vez.\nCopiar a régua de recompra de quem vende suplemento é um erro comum.\nO que traz o cliente de volta é comunicação personalizada para o momento dele.\n\nSalva pra lembrar quando for montar sua próxima campanha de CRM.\n\n#ecommerce #ecommercedemoda #recompra #crm #retencaodeclientes #lojavirtual #marketingdigital",
+      "igThumbMs": 31825,
+      "hashtags": [
+        "#ecommerce",
+        "#recompra",
+        "#ecommercedemoda",
+        "#crm",
+        "#retencaodeclientes"
+      ],
+      "coverTimestampMs": 45560,
+      "durationSec": 53.6,
+      "video": "3055b5e54676-video.mp4",
+      "cover": "3055b5e54676-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
