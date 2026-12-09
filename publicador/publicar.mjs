@@ -87,6 +87,18 @@ async function startTunnel(mediaDir) {
 
 // ---------- principal ----------
 async function main() {
+  // 09/12: o cron do GitHub chegou a ficar 19 h sem rodar. O Gatto (PC ligado) dispara uma rodada "esperar"
+  // até 5h45 antes; ela fica aqui até 8 min antes do post, atualiza a agenda e publica na hora — com o PC desligado.
+  if (process.env.GATTO_ESPERAR) {
+    const ag0 = readJson('agenda.json', { posts: [] });
+    const nx = ag0.posts.filter((p) => p.scheduledAt > Date.now() && p.scheduledAt - Date.now() < 5.75 * 3600e3 && p.targets.some((t) => t.status === 'pending'))
+      .sort((a, b) => a.scheduledAt - b.scheduledAt)[0];
+    if (nx) {
+      const w = nx.scheduledAt - 8 * 60e3 - Date.now();
+      if (w > 0) { log(`rodada de espera: ${Math.round(w / 60e3)} min até o post ${nx.id}`); await sleep(w); }
+      try { execFileSync('git', ['pull', '--rebase', '-q'], { stdio: 'inherit' }); } catch (e) { log('git pull falhou', e.message); }
+    }
+  }
   const agenda = readJson('agenda.json', { posts: [] });
   fs.mkdirSync('resultados', { recursive: true });
   // resultado anterior: rede que já saiu nunca é postada de novo; rede que falhou tenta de novo (até 4 vezes)
