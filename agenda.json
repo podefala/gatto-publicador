@@ -208,6 +208,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "fcd2ac74049f",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1796932800000,
+      "headline": "Seu negócio é feira ou loja da Apple? A resposta muda suas vendas",
+      "description": "Tem negócio que funciona como feira: o cliente chega, pega o mais barato e vai embora sem lembrar de quem comprou. E tem negócio que funciona como uma loja da Apple, onde a pessoa testa o produto, sente a marca e sai querendo voltar. Nesse papo do Convertfly, a conversa mostra por que produtos que precisam ser explicados pedem mais apresentação e menos guerra de preço. Assista até o fim para entender como a experiência de compra transforma visitante em cliente. Salva pra rever quando for montar sua próxima oferta.",
+      "igCaption": "Seu negócio é feira ou loja da Apple? Essa resposta explica muita coisa sobre suas vendas.\n\nNa feira, o cliente pega o mais barato e diz tchau.\nNa loja de marca, ele testa o produto e vive a experiência.\nQuem precisa explicar o produto precisa de mais apresentação, não de mais desconto.\n\nSalva esse vídeo pra rever antes de montar sua próxima oferta.\n\n#marketingdigital #experienciadocliente #branding #vendas #posicionamento #empreendedorismo #convertfly",
+      "igThumbMs": 11644,
+      "hashtags": [
+        "#marketingdigital",
+        "#experienciadocliente",
+        "#branding",
+        "#vendas",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 55890,
+      "durationSec": 124.2,
+      "video": "fcd2ac74049f-video.mp4",
+      "cover": "fcd2ac74049f-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
