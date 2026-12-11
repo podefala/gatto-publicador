@@ -238,6 +238,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "cd832b245d2d",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797019200000,
+      "headline": "Entrega de moto fez os pedidos subirem 14 vezes",
+      "description": "A entrega dentro da própria cidade levava 4 dias, e esse prazo derrubava as vendas sem ninguém perceber. Neste trecho, Breno Villan conta como um piloto com entrega de moto fez os pedidos crescerem 14 vezes e mostrou um caminho novo para a empresa. É um caso real de logística para e-commerce sobre prazo de entrega como fator de conversão. Assista até o fim para ver por que esse teste levou a pivotar o negócio.",
+      "igCaption": "A entrega na mesma cidade levava 4 dias. Um teste com moto mudou tudo.\n\nO prazo longo travava as vendas sem aparecer em nenhum relatório.\nO piloto com entrega de moto multiplicou os pedidos por 14.\nO resultado foi tão claro que o negócio precisou mudar de direção.\n\nManda pra quem tem loja virtual e ainda entrega devagar 🏍️\n\n#ecommerce #logistica #entregarapida #lojavirtual #vendasonline #empreendedorismo #convertfly",
+      "igThumbMs": 53813,
+      "hashtags": [
+        "#ecommerce",
+        "#logistica",
+        "#entregarapida",
+        "#lojavirtual",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 53300,
+      "durationSec": 82,
+      "video": "cd832b245d2d-video.mp4",
+      "cover": "cd832b245d2d-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
