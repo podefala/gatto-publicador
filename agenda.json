@@ -268,6 +268,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "c1b4b3adf64a",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797278400000,
+      "headline": "Disparar pra base toda no WhatsApp não dá ROI",
+      "description": "Muita empresa ainda trata o WhatsApp como um canal de disparo em massa, com a mesma mensagem para a base inteira. Nesta conversa, Breno Villan mostra por que essa estratégia até pode converter alguma coisa, mas não deixa você entender o que funcionou nem otimizar a próxima campanha. A saída é olhar os dados, segmentar a base e falar com cada grupo do jeito certo. Salva pra rever antes do seu próximo disparo.",
+      "igCaption": "Disparar pra base toda no WhatsApp parece produtivo, mas não te mostra o que vende.\n\nUma mensagem igual pra todo mundo até converte alguma coisa.\nO problema é que você não aprende nada com ela.\nNeste papo eu mostro por que os dados mudam o jogo nos seus disparos.\n\nSalva pra lembrar antes da próxima campanha 📌\n\n#marketingdigital #whatsappmarketing #whatsappbusiness #segmentacao #crm #automacaodemarketing #vendasonline #brenovillan",
+      "igThumbMs": 51328,
+      "hashtags": [
+        "#marketingdigital",
+        "#whatsappmarketing",
+        "#segmentacao",
+        "#crm",
+        "#brenovillan"
+      ],
+      "coverTimestampMs": 62415,
+      "durationSec": 65.7,
+      "video": "c1b4b3adf64a-video.mp4",
+      "cover": "",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
