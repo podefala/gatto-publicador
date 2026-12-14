@@ -268,6 +268,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "c1b4b3adf64a",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797278400000,
+      "headline": "Disparar pra base toda no WhatsApp não dá ROI",
+      "description": "Disparar a mesma mensagem no WhatsApp para a base inteira parece simples, mas a conta chega: 4 mil clientes vezes 30 centavos são R$ 1.200, e você não otimiza o retorno. Neste papo, Edu, da Prax, explica por que é tão fácil perder dinheiro aqui quanto no tráfego pago, e Breno Villan mostra por que o clique de quem já comprou de você vale mais do que um clique quase aleatório de anúncio. A saída: listas, públicos e produtos específicos para cada parte da base. Salva pra rever antes do seu próximo disparo.",
+      "igCaption": "Disparar pra base toda no WhatsApp até gera venda. Mas não otimiza o ROI.\n\n4 mil clientes × R$ 0,30 = R$ 1.200 num disparo só.\nO Edu, da Prax, mostrou o caminho: listas, públicos e produtos específicos pra cada parte da base.\nE perto do clique quase aleatório de um anúncio, falar com quem já comprou de você sai muito barato.\n\nSalva pra lembrar antes do próximo disparo 📌\n\n#marketingdigital #whatsappmarketing #whatsappbusiness #segmentacao #crm #automacaodemarketing #vendasonline #brenovillan",
+      "igThumbMs": 51328,
+      "hashtags": [
+        "#marketingdigital",
+        "#whatsappmarketing",
+        "#segmentacao",
+        "#crm",
+        "#brenovillan"
+      ],
+      "coverTimestampMs": 62415,
+      "durationSec": 65.7,
+      "video": "c1b4b3adf64a-video.mp4",
+      "cover": "c1b4b3adf64a-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
