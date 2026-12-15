@@ -328,6 +328,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "4eccd59902e8",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797451200000,
+      "headline": "ROI 30 no tráfego pago? Hoje não faz mais",
+      "description": "Nesse trecho, o Edu, da Prax, faz a conta com o Breno: mandar WhatsApp para 100 clientes que já compraram o produto A e o produto B custa uns R$ 35, a 35 centavos por mensagem. Como a lista é muito específica, o retorno chega a ROI 10, 20, 30, algo que campanha de tráfego pago não entrega mais hoje. Um disparo por dia vira ROI alto, LTV maior e caixa para reinvestir na aquisição de clientes novos. Salva pra montar sua próxima lista segmentada.",
+      "igCaption": "ROI 30 no tráfego pago? Hoje em dia não faz mais. 📉\n\nO Edu, da Prax, fez a conta:\n100 clientes que já compraram A e B × R$ 0,35 = R$ 35 de disparo no WhatsApp.\nLista específica assim faz ROI 10, 20, 30.\nE o caixa que sobra vai pro tráfego pago trazer cliente novo.\n\nManda pra quem ainda acha que WhatsApp é caro.\n\n#ecommerce #whatsappmarketing #crm #recompra #ltv #trafegopago #marketingdigital",
+      "igThumbMs": 57214,
+      "hashtags": [
+        "#trafegopago",
+        "#marketingdigital",
+        "#roi",
+        "#metricasdemarketing",
+        "#gestordetrafego"
+      ],
+      "coverTimestampMs": 69572,
+      "durationSec": 73.233333,
+      "video": "4eccd59902e8-video.mp4",
+      "cover": "4eccd59902e8-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
