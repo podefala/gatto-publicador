@@ -298,6 +298,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "6d49c359d351",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797364800000,
+      "headline": "No e-commerce o cliente escolhe o produto, não a loja",
+      "description": "Nesse trecho do Convert Talks, Allan Romeo, fundador da AEVI Galeria, conta como a joalheria cresceu 6 vezes em 12 meses. Na loja de shopping o cliente escolhe a loja primeiro; no e-commerce ele escolhe o produto, e é na página de produto que decide se confia ou não na sua marca. Por isso ela não pode ser só uma página descritiva: bem construída, trabalha como o seu vendedor, responde as objeções e limpa o funil. Salva pra revisar a página de produto da sua loja.",
+      "igCaption": "No shopping, o cliente escolhe a loja. No e-commerce, ele escolhe o produto. 🛍️\n\nAllan Romeo, fundador da AEVI Galeria, contou como a joalheria cresceu 6 vezes em 12 meses.\nÉ na página de produto que o cliente decide se confia na sua marca.\nBem feita, ela trabalha como o seu vendedor: explica, responde as objeções e limpa o funil.\n\nManda pra quem ainda tem página de produto só com texto descritivo.\n\n#ecommerce #paginadeproduto #taxadeconversao #lojavirtual #vendasonline #marketingdigital #convertfly",
+      "igThumbMs": 91450,
+      "hashtags": [
+        "#ecommerce",
+        "#paginadeproduto",
+        "#conversao",
+        "#lojavirtual",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 69525,
+      "durationSec": 92.7,
+      "video": "6d49c359d351-video.mp4",
+      "cover": "6d49c359d351-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
