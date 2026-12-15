@@ -91,6 +91,26 @@ async function main() {
   // até 5h45 antes; ela fica aqui até 8 min antes do post, atualiza a agenda e publica na hora — com o PC desligado.
   if (process.env.GATTO_ESPERAR) {
     const ag0 = readJson('agenda.json', { posts: [] });
+    // 15/12: revezamento — post a mais de 5h45: espera até 5h30 aqui e chama a próxima rodada (PC desligado e cron do GitHub falho)
+    const jaFoi = (p) => { const r = readJson(path.join('resultados', `${p.id}.json`), null); return p.targets.filter((t) => t.status === 'pending').every((t) => r?.targets?.[t.platform]?.status === 'done'); };
+    const prox = ag0.posts.filter((p) => p.scheduledAt > Date.now() && p.scheduledAt - Date.now() < 3 * 864e5 && p.targets.some((t) => t.status === 'pending') && !jaFoi(p))
+      .sort((a, b) => a.scheduledAt - b.scheduledAt)[0];
+    if (prox && prox.scheduledAt - Date.now() >= 5.75 * 3600e3) {
+      const w = Math.min(5.5 * 3600e3, prox.scheduledAt - Date.now() - 5.5 * 3600e3);
+      log(`revezamento: post ${prox.id} em ${Math.round((prox.scheduledAt - Date.now()) / 60e3)} min; espero ${Math.round(w / 60e3)} min e chamo a próxima rodada`);
+      await sleep(Math.max(0, w));
+      for (let i = 0; i < 5; i++) {
+        try {
+          const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/gatto.yml/dispatches`, {
+            method: 'POST', headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ref: 'main', inputs: { esperar: '1' } }) });
+          if (r.ok || r.status === 204) { log('próxima rodada chamada'); break; }
+          log('não consegui chamar a próxima rodada', r.status, await r.text());
+        } catch (e) { log('erro ao chamar a próxima rodada', e.message); }
+        await sleep(30e3);
+      }
+      return;
+    }
     const nx = ag0.posts.filter((p) => p.scheduledAt > Date.now() && p.scheduledAt - Date.now() < 5.75 * 3600e3 && p.targets.some((t) => t.status === 'pending'))
       .sort((a, b) => a.scheduledAt - b.scheduledAt)[0];
     if (nx) {
