@@ -86,6 +86,28 @@ async function startTunnel(mediaDir) {
 }
 
 // ---------- principal ----------
+
+// 15/12: toda rodada termina chamando a rodada de espera do próximo post (revezamento sem PC)
+let chamou = false;
+async function chamarProxima() {
+  if (chamou || !process.env.GITHUB_REPOSITORY || !process.env.GITHUB_TOKEN) return;
+  const ag = readJson('agenda.json', { posts: [] });
+  const jaFoi = (p) => { const r = readJson(path.join('resultados', `${p.id}.json`), null); return p.targets.filter((t) => t.status === 'pending').every((t) => r?.targets?.[t.platform]?.status === 'done'); };
+  const prox = ag.posts.some((p) => p.scheduledAt > Date.now() + 10 * 60e3 && p.scheduledAt - Date.now() < 3 * 864e5 && p.targets.some((t) => t.status === 'pending') && !jaFoi(p));
+  if (!prox) { log('nenhum post pendente nos próximos dias: revezamento parado'); return; }
+  chamou = true;
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/gatto.yml/dispatches`, {
+        method: 'POST', headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: 'main', inputs: { esperar: '1' } }) });
+      if (r.ok) { log('próxima rodada de espera chamada'); return; }
+      log('não consegui chamar a próxima rodada', r.status, await r.text());
+    } catch (e) { log('erro ao chamar a próxima rodada', e.message); }
+    await sleep(30e3);
+  }
+}
+
 async function main() {
   // 09/12: o cron do GitHub chegou a ficar 19 h sem rodar. O Gatto (PC ligado) dispara uma rodada "esperar"
   // até 5h45 antes; ela fica aqui até 8 min antes do post, atualiza a agenda e publica na hora — com o PC desligado.
@@ -99,16 +121,7 @@ async function main() {
       const w = Math.min(5.5 * 3600e3, prox.scheduledAt - Date.now() - 5.5 * 3600e3);
       log(`revezamento: post ${prox.id} em ${Math.round((prox.scheduledAt - Date.now()) / 60e3)} min; espero ${Math.round(w / 60e3)} min e chamo a próxima rodada`);
       await sleep(Math.max(0, w));
-      for (let i = 0; i < 5; i++) {
-        try {
-          const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/gatto.yml/dispatches`, {
-            method: 'POST', headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ref: 'main', inputs: { esperar: '1' } }) });
-          if (r.ok || r.status === 204) { log('próxima rodada chamada'); break; }
-          log('não consegui chamar a próxima rodada', r.status, await r.text());
-        } catch (e) { log('erro ao chamar a próxima rodada', e.message); }
-        await sleep(30e3);
-      }
+      await chamarProxima();
       return;
     }
     const nx = ag0.posts.filter((p) => p.scheduledAt > Date.now() && p.scheduledAt - Date.now() < 5.75 * 3600e3 && p.targets.some((t) => t.status === 'pending'))
@@ -212,4 +225,4 @@ async function main() {
   fs.writeFileSync('contas-nuvem.enc', encrypt(out));
 }
 
-main().catch((e) => { console.error(e); process.exitCode = 1; });
+main().catch((e) => { console.error(e); process.exitCode = 1; }).finally(() => chamarProxima().catch((e) => console.error(e)));
