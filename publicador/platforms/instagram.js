@@ -211,7 +211,15 @@ export async function publish(c, acc, post, log) {
   const mediaUrl = (p) => `${publicBase}/media/${path.relative(post.uploadsRoot, p).split(path.sep).join('/')}`;
 
   let containerId;
-  if (publicBase) {
+  // 16/12: o envio direto (rupload) passou a dar ProcessingFailedError — na nuvem o vídeo vai por link público do GitHub (repo público)
+  if (post.publicVideoUrl && !post.noPublicLink) {
+    log('Criando Reel no Instagram (via link do GitHub)…');
+    const params = { media_type: 'REELS', video_url: post.publicVideoUrl, caption, share_to_feed: String(acc.settings?.shareToFeed !== false), access_token: acc.accessToken };
+    if (post.igThumbMs != null) params.thumb_offset = String(Math.round(post.igThumbMs));
+    else if (post.publicCoverUrl) params.cover_url = post.publicCoverUrl;
+    const { body } = await request(`${G(c, acc)}/${acc.id}/media`, form(params));
+    containerId = body.id;
+  } else if (publicBase) {
     // Caminho com URL pública: o Instagram baixa o vídeo e a capa direto do Gatto.
     log('Criando Reel no Instagram (via URL pública)…');
     const params = {
