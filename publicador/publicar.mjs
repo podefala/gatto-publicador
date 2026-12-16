@@ -193,7 +193,19 @@ async function main() {
         if (!acc) throw new Error('conta não conectada');
         if (!fs.existsSync(post.videoPath)) throw new Error('vídeo não encontrado na nuvem');
         log(`${p.id} → ${t.platform}…`);
-        const r = await PLATFORMS[t.platform].publish(c, acc, post, (m) => log(`  [${t.platform}] ${m}`));
+        // 16/12: falhou? tenta de novo na mesma rodada (até 5x, alternando o jeito de enviar) — a trava anti-duplicado da rede protege
+        let r, lastErr;
+        for (let k = 1; k <= 5; k++) {
+          try {
+            const ck = k % 2 === 0 ? { ...c, publicBaseUrl: '' } : c;
+            r = await PLATFORMS[t.platform].publish(ck, acc, post, (m) => log(`  [${t.platform}] ${m}`));
+            break;
+          } catch (e) {
+            lastErr = e; log(`  ⚠️ ${t.platform} tentativa ${k}/5: ${e.message}`);
+            if (k < 5) await sleep(k * 90e3);
+          }
+        }
+        if (!r) throw lastErr;
         result.targets[t.platform] = { status: 'done', url: r.url, remoteId: r.remoteId, warnings: r.warnings || [] };
         log(`  ✅ ${t.platform}: ${r.url}`);
         if (PLATFORMS[t.platform].verify) {
