@@ -185,6 +185,8 @@ async function main() {
       ...p, uploadsRoot: MEDIA,
       videoPath: path.join(MEDIA, p.id, 'video.mp4'),
       coverPath: fs.existsSync(path.join(MEDIA, p.id, 'cover.jpg')) ? path.join(MEDIA, p.id, 'cover.jpg') : '',
+      publicVideoUrl: assets.find((x) => x.name === p.video)?.browser_download_url || '',
+      publicCoverUrl: assets.find((x) => x.name === p.cover)?.browser_download_url || '',
     };
     const result = { id: p.id, finishedAt: 0, targets: { ...(p.prev?.targets || {}) } };
     await Promise.all(p.targets.filter((t) => t.status === 'pending').map(async (t) => {
@@ -197,8 +199,8 @@ async function main() {
         let r, lastErr;
         for (let k = 1; k <= 5; k++) {
           try {
-            const ck = k % 2 === 0 ? { ...c, publicBaseUrl: '' } : c;
-            r = await PLATFORMS[t.platform].publish(ck, acc, post, (m) => log(`  [${t.platform}] ${m}`));
+            const ck = k % 3 === 0 ? { ...c, publicBaseUrl: '' } : c;
+            r = await PLATFORMS[t.platform].publish(ck, acc, k % 3 === 0 ? { ...post, noPublicLink: true } : post, (m) => log(`  [${t.platform}] ${m}`));
             break;
           } catch (e) {
             lastErr = e; log(`  ⚠️ ${t.platform} tentativa ${k}/5: ${e.message}`);
