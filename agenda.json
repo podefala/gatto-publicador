@@ -358,6 +358,36 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "2b03d19e9205",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1797537600000,
+      "headline": "Por que seu time de vendas não precisa vender igual",
+      "description": "Todo gestor comercial já quis copiar o jeito do melhor vendedor e colar no resto da equipe. Só que cada pessoa conduz a conversa com o cliente de um jeito. Neste corte, Rafael, do Nuvem Marketing da Nuvemshop, fala sobre feedback, troca entre vendedores e o papel da IA no acompanhamento do time de vendas. Salva pra rever antes da próxima reunião comercial.",
+      "igCaption": "Seu melhor vendedor não precisa virar molde pro resto do time.\n\nCada pessoa conduz a venda de um jeito.\nRafael, do Nuvem Marketing da Nuvemshop, conta como enxerga isso na prática.\nTem feedback, troca entre o time e IA no meio da conversa.\n\nSalva pra rever antes da próxima reunião comercial 📌\n\n#vendas #gestaocomercial #timedevendas #liderancacomercial #nuvemshop #convertfly",
+      "igThumbMs": 44126,
+      "hashtags": [
+        "#vendas",
+        "#gestaocomercial",
+        "#timedevendas",
+        "#nuvemshop",
+        "#convertfly"
+      ],
+      "coverTimestampMs": 32092,
+      "durationSec": 128.366667,
+      "video": "2b03d19e9205-video.mp4",
+      "cover": "",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        },
+        {
+          "platform": "tiktok",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
