@@ -388,32 +388,6 @@
           "status": "pending"
         }
       ]
-    },
-    {
-      "id": "8eab1f2f15fe",
-      "sessionId": "67f582ac24ac",
-      "scheduledAt": 1797883200000,
-      "headline": "O lustre dele foi parar na novela da Globo 😱",
-      "description": "Ele criou um lustre que foi parar na novela da Globo, já trocou um lustre por uma TV e dá a lâmpada de graça enquanto todo mundo cobra. Visitei a Lustres Gênesis, do Yuri, e mostrei tudo por dentro.\n\n🎬 Vídeo completo no canal, 21/12 às 19h:\nhttps://youtu.be/B1JveRzYjJc\n\n🔔 Inscreva-se no canal para não perder!",
-      "igCaption": "O lustre dele foi parar na novela da Globo. 💡\n\nE essa nem é a melhor história: o Yuri, da Lustres Gênesis, já trocou um lustre por uma TV e dá a lâmpada de graça enquanto todo mundo cobra.\n\nFui conhecer a empresa por dentro e saí de lá com 51 ideias de criativos feitas com IA.\n\n🎬 O vídeo completo sai hoje, 21/12, às 19h no YouTube. Procure por Breno Villan e já se inscreva no canal.\n\nVocê trocaria um produto seu por uma TV? Conta aqui nos comentários 👇\n\n#ecommerce #lojavirtual #bastidores #lustres #marketingdigital",
-      "igThumbMs": null,
-      "hashtags": [
-        "#ecommerce",
-        "#lojavirtual",
-        "#bastidores",
-        "#lustres",
-        "#marketingdigital"
-      ],
-      "coverTimestampMs": 1000,
-      "durationSec": 0,
-      "video": "8eab1f2f15fe-video.mp4",
-      "cover": "8eab1f2f15fe-cover.jpg",
-      "targets": [
-        {
-          "platform": "instagram",
-          "status": "pending"
-        }
-      ]
     }
   ]
 }
