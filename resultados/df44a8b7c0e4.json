@@ -1,0 +1,36 @@
+{
+  "id": "df44a8b7c0e4",
+  "finishedAt": 1798056067264,
+  "targets": {
+    "instagram": {
+      "status": "done",
+      "url": "https://www.instagram.com/reel/DhTb5_4t-MR/",
+      "remoteId": "18066336983800939",
+      "warnings": [],
+      "check": {
+        "ok": true,
+        "at": 1798056067264,
+        "checks": [
+          {
+            "what": "Vídeo publicado como Reel",
+            "ok": true
+          },
+          {
+            "what": "Texto e hashtags iguais ao enviado",
+            "ok": true
+          },
+          {
+            "what": "Capa",
+            "ok": true,
+            "note": "capa personalizada enviada"
+          },
+          {
+            "what": "Vídeo completo (duração)",
+            "ok": true,
+            "note": "66.0s de 65.9s"
+          }
+        ]
+      }
+    }
+  }
+}
