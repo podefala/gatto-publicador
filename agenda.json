@@ -414,6 +414,32 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "df44a8b7c0e4",
+      "sessionId": "67f582ac24ac",
+      "scheduledAt": 1798056000000,
+      "headline": "Anúncio ou estratégia: onde você investe?",
+      "description": "O que eu trouxe de 3 dias de imersão no G4 Traction: estratégia, processos e financeiro na mesma conversa que o marketing.\n\nE você, onde investe hoje?\n\n🔔 Entre no canal Breno Villan e se inscreva!",
+      "igCaption": "Você está investindo só em anúncio ou na estratégia certa pra crescer?\n\nForam 3 dias de imersão no G4 Traction, falando de experiência do cliente, processos, pessoas, marketing, inteligência artificial, finanças, cultura e liderança.\n\nO que ficou pra mim: anúncio sozinho não segura uma operação. Estratégia, processos e financeiro precisam andar juntos.\n\nE na sua operação, onde está indo o investimento? Me conta aqui nos comentários 👇\n\n🎬 Tem mais no canal Breno Villan, no YouTube. O link está na bio.\n\n#ecommerce #gestao #estrategia #marketingdigital #g4",
+      "igThumbMs": null,
+      "hashtags": [
+        "#ecommerce",
+        "#gestao",
+        "#estrategia",
+        "#marketingdigital",
+        "#g4"
+      ],
+      "coverTimestampMs": 1000,
+      "durationSec": 0,
+      "video": "df44a8b7c0e4-video.mp4",
+      "cover": "df44a8b7c0e4-cover.jpg",
+      "targets": [
+        {
+          "platform": "instagram",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
